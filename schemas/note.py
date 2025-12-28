@@ -1,11 +1,18 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
+
 
 class NoteCreate(BaseModel):
     title: str
     content: str
-
-
-class NoteOut(NoteCreate):
-    id: int
     user_id: int
+
+
+class NoteOut(BaseModel):
+    id: int
+    title: str
+    content: str
     status: bool
+    user_id: int
+    
+    class Config:
+        from_attributes = True
